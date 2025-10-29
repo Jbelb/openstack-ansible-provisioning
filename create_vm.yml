@@ -1,0 +1,16 @@
+---
+- name: Provision Ubuntu VM with cloud-init on OpenStack
+  hosts: localhost
+  gather_facts: no
+
+  tasks:
+    - name: Create OpenStack instance
+      openstack.cloud.server:
+        state: present
+        name: vm-ubuntu-ansible-demo
+        flavor: m1.large                
+        image: ubuntu-cloud-2204              
+        nics:
+          - net-id: "<REPLACE_WITH_YOUR_NETWORK_ID>"
+        userdata: "{{ lookup('file', 'cloud-config.yaml') }}"
+        wait: yes

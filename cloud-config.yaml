@@ -1,0 +1,44 @@
+#cloud-config
+
+users:
+  - default
+  - name: demo_user
+    primary_group: demo_user
+    groups: users, admin, docker
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    lock_passwd: false
+    shell: /bin/bash
+
+ssh_pwauth: true
+
+chpasswd:
+  expire: false
+  users:
+    - name: demo_user
+      password: "CHANGE_ME_PLEASE"
+      type: text
+
+# Note: Proxy settings have been removed for general public usage.
+# Add your own proxy in 'apt' and 'write_files' if needed in a corporate lab.
+
+packages:
+  - apt-transport-https
+  - ca-certificates
+  - curl
+  - gnupg
+  - lsb-release
+  - python3
+  - python3-openstackclient
+
+runcmd:
+  - loadkeys fr
+  - mkdir -p /etc/apt/keyrings
+  - curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+  - echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+  - apt-get update
+  - apt-get install -y docker-ce docker-ce-cli containerd.io
+  - systemctl enable docker
+  - systemctl start docker
+  - curl -LO https://dl.k8s.io/release/$(curl -Ls https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl
+  - chmod +x ./kubectl
+  - mv ./kubectl /usr/local/bin/kubectl
