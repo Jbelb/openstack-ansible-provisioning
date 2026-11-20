@@ -9,7 +9,7 @@
 
 This repository contains a Proof of Concept (PoC) demonstrating the automated deployment and configuration of an Ubuntu Virtual Machine on an OpenStack infrastructure.
 
-**Context:** This lab was originally developed as part of my technical upskilling during my Cloud & Network Architecture apprenticeship at **Orange Innovation**. The primary objective was to move away from manual GUI deployments (via the OpenStack Dashboard) and implement a robust **Infrastructure as Code (IaC)** approach.
+**Context:** This lab was originally developed as part of my technical upskilling during my apprenticeship. The primary objective was to move away from manual GUI deployments (via the OpenStack Dashboard) and implement an **Infrastructure as Code (IaC)** approach.
 
 > 🛡️ **DevSecOps / Sanitization Notice:**
 > *Please note that all code, scripts, and configurations presented in this repository have been thoroughly sanitized and abstracted. All internal IP addresses, proprietary network configurations, proxy settings, credentials, and company-specific variables have been removed or replaced with generic placeholders. This repository serves strictly as a personal educational portfolio piece and does not expose any internal infrastructure from my employer.*
